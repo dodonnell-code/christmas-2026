@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#12214d">
+<title>One more present</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>">
+<link rel="preload" href="fonts/chango.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Chango;src:url(fonts/chango.woff2);font-display:swap}
+@font-face{font-family:Grandstander;src:url(fonts/grandstander.woff2);font-weight:600;font-display:swap}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden;background:#12214d;color:#eaf3ff;font:600 18px/1.35 Grandstander,"Trebuchet MS",sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:manipulation}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:3px solid #ffb627;outline-offset:-6px}
+[hidden]{display:none!important}
+#open{position:fixed;inset:0;width:100%;height:100%;padding:13vh 24px 0;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+#open b{font:400 clamp(30px,9.4vmin,64px)/1.1 Chango,Impact,sans-serif}
+#open span{font-size:clamp(18px,5vmin,26px)}
+#cap{position:fixed;left:0;right:0;top:13vh;padding:0 28px;text-align:center;font:400 clamp(26px,8vmin,60px)/1.15 Chango,Impact,sans-serif;pointer-events:none;opacity:0;transition:opacity .35s;text-wrap:balance}
+#cap.on{opacity:1}
+#final{position:fixed;inset:0;pointer-events:none;text-align:center}
+#final .top{position:absolute;left:0;right:0;top:max(5.5vh,env(safe-area-inset-top));padding:0 10px}
+h1{font:400 1em/1 Chango,Impact,sans-serif;color:#fff;--u:min(11.2vw,9.2vh)}
+h1 span{display:block}
+h1 .s{font-size:calc(var(--u)*.52);margin-bottom:.35em;color:#12214d}
+h1 .l{font-size:var(--u);text-shadow:0 .05em 0 #0b7f99,0 .1em 0 #12214d;white-space:nowrap}
+h1 i{font-style:normal;display:inline-block;animation:drop .75s cubic-bezier(.2,1.5,.4,1) both;animation-delay:calc(var(--n)*55ms + .2s)}
+@keyframes drop{from{transform:translateY(-60vh) rotate(-25deg)}}
+.when{margin-top:2.6vh;color:#12214d;font-size:clamp(19px,min(5.4vw,3.2vh),34px);line-height:1.25;animation:in .7s 1.5s both}
+.bottom{position:absolute;left:0;right:0;bottom:max(3vh,env(safe-area-inset-bottom));animation:in .7s 2.1s both;text-shadow:0 1px 4px #045a70}
+.bottom strong{font:400 clamp(22px,min(7vw,4.4vh),44px)/1.2 Chango,Impact,sans-serif;display:block}
+#again{pointer-events:auto;background:#12214d;color:#fff;border-radius:99px;padding:11px 24px 9px;margin-top:1vh;text-shadow:none}
+#snd{position:fixed;right:8px;top:max(8px,env(safe-area-inset-top));width:46px;height:46px;font-size:21px;z-index:3}
+@keyframes in{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){h1 i,.when,.bottom{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<button id="open"><b>One more present</b><span id="hint">Tap the box to open it</span></button>
+<p id="cap" aria-live="polite"></p>
+<main id="final" hidden>
+  <div class="top">
+    <h1 aria-label="We're going to Great Wolf Lodge!"><span class="s" aria-hidden="true">We're going to</span><span class="l" aria-hidden="true">Great Wolf</span><span class="l" aria-hidden="true">Lodge!</span></h1>
+    <p class="when">Traverse City, Michigan<br>January 15–18, 2027</p>
+  </div>
+  <div class="bottom"><strong id="count"></strong><p>Tap the water to splash</p><button id="again">Watch it again</button></div>
+</main>
+<button id="snd" aria-label="Turn sound off">🔊</button>
+<script src="show.js"></script>
+</body>
+</html>
